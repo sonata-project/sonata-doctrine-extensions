@@ -46,6 +46,8 @@ abstract class BaseManager implements ManagerInterface, ClearableManagerInterfac
 
     public function findBy(array $criteria, ?array $orderBy = null, ?int $limit = null, ?int $offset = null): array
     {
+        // doctrine/persistence does not document \SortDirection for $orderBy yet, doctrine/orm >= 3.8 accepts it.
+        // @phpstan-ignore argument.type
         return $this->getRepository()->findBy($criteria, $orderBy, $limit, $offset);
     }
 
